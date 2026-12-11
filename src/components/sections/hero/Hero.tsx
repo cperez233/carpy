@@ -49,7 +49,7 @@ export function Hero() {
                 <SplitWords trigger="mount" text={t.hero.line2} delay={0.22} />
               </span>
               {/* Remate en gris: la promesa. */}
-              <span className="mt-3 block text-[0.5em] leading-[1.1] tracking-[-0.02em] text-ink/45">
+              <span className="mt-3 block text-[0.5em] leading-[1.1] tracking-[-0.02em] text-ink-3">
                 <SplitWords trigger="mount" text={t.hero.promise} delay={0.42} />
               </span>
             </h1>
@@ -100,9 +100,8 @@ export function Hero() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 1.3, ease }}
-                className="relative z-10 -mt-6 ml-5 inline-flex max-w-[calc(100%-2.5rem)] items-center gap-2.5 rounded-full bg-paper-2 px-4 py-2.5 text-[0.9rem] font-medium text-ink-2 shadow-raised sm:ml-8 sm:text-[0.95rem]"
+                className="relative z-10 -mt-6 ml-5 inline-flex max-w-[calc(100%-2.5rem)] items-center rounded-full bg-paper-2 px-4 py-2.5 text-[0.9rem] font-medium text-ink-2 shadow-raised sm:ml-8 sm:text-[0.95rem]"
               >
-                <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-mandarina" />
                 {t.hero.caption}
               </motion.p>
             </motion.div>

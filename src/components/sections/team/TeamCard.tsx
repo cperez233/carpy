@@ -134,7 +134,7 @@ export function TeamCard({ member, layout = "column", variants, seal = false, to
         <h3 id={`${member.id}-name`} className="mt-1.5 font-display text-[1.9rem] font-medium leading-[1.05] tracking-[-0.03em] text-ink lg:text-[2.05rem]">
           {member.name}
         </h3>
-        <p className="mt-1 truncate text-[0.98rem] font-medium text-ink-3">{copy.role}</p>
+        <p className="mt-1 text-[0.98rem] font-medium text-ink-3">{copy.role}</p>
         {/* Mismo alto para la bio en las tres fichas. */}
         <p className="mt-4 min-h-[4.8em] text-[0.98rem] leading-[1.6] text-ink-2">{copy.bio}</p>
 
@@ -147,10 +147,10 @@ export function TeamCard({ member, layout = "column", variants, seal = false, to
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.1 + i * 0.07, ease }}
-                className="flex items-center gap-2.5 border-t border-ink/10 py-2 text-[0.93rem] text-ink"
+                className="flex items-start gap-2.5 border-t border-ink/10 py-2 text-[0.93rem] text-ink"
               >
-                <span aria-hidden className="h-[3px] w-3 shrink-0 rounded-full bg-mandarina" />
-                <span className="truncate">{f}</span>
+                <span aria-hidden className="mt-[0.62em] h-[3px] w-3 shrink-0 rounded-full bg-mandarina" />
+                <span>{f}</span>
               </motion.li>
             ))}
           </ul>
@@ -158,7 +158,7 @@ export function TeamCard({ member, layout = "column", variants, seal = false, to
         {member.stack.length > 0 && (
           <ul className="mt-4 hidden flex-wrap gap-1.5 sm:flex" aria-label={t.team.stack}>
             {member.stack.slice(0, 4).map((t) => (
-              <li key={t} className="rounded-full bg-paper-3 px-2.5 py-1 text-[0.8rem] font-medium text-ink-2">
+              <li key={t} className="rounded-full bg-paper-3 px-2.5 py-1 text-[0.84rem] font-medium text-ink-2">
                 {t}
               </li>
             ))}
@@ -177,25 +177,30 @@ export function TeamCard({ member, layout = "column", variants, seal = false, to
                   rel="noopener noreferrer"
                   aria-label={t.a11y.profileLink(l.label, member.name)}
                   onClick={() => track(`${l.kind}_click`, { member: member.id })}
-                  className={cn(
-                    "group/l inline-flex h-11 items-center justify-center rounded-full text-ink ring-1 ring-ink/15 transition-[background-color,color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-ink hover:text-paper-2 hover:ring-ink active:scale-[0.95]",
-                    icon ? "w-11" : "gap-1.5 whitespace-nowrap px-3.5 text-[0.9rem] font-semibold",
-                  )}
+                  className="group/l inline-flex rounded-full"
                 >
-                  {l.kind === "github" ? (
-                    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden>
-                      <path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z" />
-                    </svg>
-                  ) : l.kind === "linkedin" ? (
-                    <svg viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="currentColor" aria-hidden>
-                      <path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z" />
-                    </svg>
-                  ) : (
-                    <>
-                      {l.label}
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/l:-translate-y-0.5 group-hover/l:translate-x-0.5" aria-hidden />
-                    </>
-                  )}
+                  {/* El enlace queda quieto; sube el aro de adentro. */}
+                  <span
+                    className={cn(
+                      "inline-flex h-11 items-center justify-center rounded-full text-ink ring-1 ring-ink/15 transition-[background-color,color,box-shadow,transform] duration-300 group-hover/l:-translate-y-0.5 group-hover/l:bg-ink group-hover/l:text-paper-2 group-hover/l:ring-ink group-active/l:scale-[0.95]",
+                      icon ? "w-11" : "gap-1.5 whitespace-nowrap px-3.5 text-[0.9rem] font-semibold",
+                    )}
+                  >
+                    {l.kind === "github" ? (
+                      <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden>
+                        <path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z" />
+                      </svg>
+                    ) : l.kind === "linkedin" ? (
+                      <svg viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="currentColor" aria-hidden>
+                        <path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z" />
+                      </svg>
+                    ) : (
+                      <>
+                        {l.label}
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/l:-translate-y-0.5 group-hover/l:translate-x-0.5" aria-hidden />
+                      </>
+                    )}
+                  </span>
                 </a>
               </li>
             );

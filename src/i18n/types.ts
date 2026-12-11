@@ -24,6 +24,7 @@ export interface Dict {
     mobileNav: string;
     backToTop: string;
     language: string;
+    languageChanged: string;
     /** "GitHub de Cristian (abre en otra pestana)". */
     profileLink: (label: string, name: string) => string;
   };
@@ -68,7 +69,6 @@ export interface Dict {
     support: { title: string; checks: { label: string; ok: string }[]; slow: string; alertSlow: string; alertFixed: string };
   };
   process: {
-    forWhom: string;
     statement: string;
     label: string;
     title: string;
@@ -88,7 +88,7 @@ export interface Dict {
     seal: string;
   };
   faq: { label: string; title: string; notHere: string; askWhatsapp: string; items: Faq[] };
-  contact: { label: string; title: string; writeTo: string; orBy: string; reply: string };
+  contact: { title: string; writeTo: string; orBy: string; reply: string };
   form: {
     need: string;
     name: string;

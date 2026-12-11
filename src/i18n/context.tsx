@@ -43,6 +43,8 @@ export function LocaleProvider({ initial, children }: { initial: Locale; childre
   const [locale, setLocale] = useState<Locale>(initial);
   const [curtain, setCurtain] = useState<{ to: Locale; covered: boolean } | null>(null);
   const first = useRef(true);
+  // Lo que oye un lector de pantalla cuando cambia el idioma (vacio al cargar).
+  const [announced, setAnnounced] = useState("");
 
   useEffect(() => {
     if (first.current) {
@@ -50,6 +52,7 @@ export function LocaleProvider({ initial, children }: { initial: Locale; childre
       return;
     }
     syncHead(locale);
+    setAnnounced(dicts[locale].a11y.languageChanged);
   }, [locale]);
 
   const go = useCallback(
@@ -95,6 +98,9 @@ export function LocaleProvider({ initial, children }: { initial: Locale; childre
   return (
     <I18nContext.Provider value={value}>
       {children}
+      <p aria-live="polite" className="sr-only">
+        {announced}
+      </p>
       {curtain && (
         <LanguageCurtain to={curtain.to} covered={curtain.covered} onCovered={onCovered} onDone={() => setCurtain(null)} />
       )}

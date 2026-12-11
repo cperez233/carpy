@@ -93,7 +93,7 @@ export function SoftwareVisual() {
     <div ref={ref}>
       <Window title={t.title}>
         <div className="px-4 pb-4 pt-3 sm:px-5">
-          <div className="grid grid-cols-[1fr_auto_auto] gap-x-5 border-b border-ink/8 pb-2 text-[0.8rem] font-semibold text-ink-3">
+          <div className="grid grid-cols-[1fr_auto_auto] gap-x-5 border-b border-ink/8 pb-2 text-[0.8125rem] font-semibold text-ink-3">
             <span>{t.product}</span>
             <span className="text-right">{t.stock}</span>
             <span className="w-16 text-right">{t.status}</span>
@@ -113,7 +113,7 @@ export function SoftwareVisual() {
                   <span className="text-right font-semibold text-ink">
                     <Rolling value={stock[k]} />
                   </span>
-                  <span className={cn("w-16 text-right text-[0.8rem] font-semibold", low ? "text-mandarina-ink" : "text-ok")}>
+                  <span className={cn("w-16 text-right text-[0.8125rem] font-semibold", low ? "text-mandarina-ink" : "text-ok")}>
                     {low ? t.low : t.ok}
                   </span>
                 </li>

@@ -57,12 +57,12 @@ function Row({ s, open, onToggle }: RowProps) {
           {/* Banda que barre la fila al pasar el puntero. */}
           <span
             aria-hidden
-            className="absolute -inset-x-3 inset-y-1 -z-0 origin-left scale-x-0 rounded-2xl bg-paper-3/70 transition-transform duration-500 ease-[var(--ease-calm)] [@media(hover:hover)]:group-hover:scale-x-100"
+            className="absolute -inset-x-3 inset-y-1 -z-0 origin-left scale-x-0 rounded-2xl bg-paper-3/70 transition-transform duration-500 ease-[var(--ease-calm)] ghov:scale-x-100"
           />
           <span className="relative">
             <span
               className={cn(
-                "block font-display text-[clamp(1.75rem,3.4vw,2.55rem)] font-medium leading-[1.02] tracking-[-0.03em] transition-[color,transform] duration-500 ease-[var(--ease-calm)] [@media(hover:hover)]:group-hover:translate-x-2",
+                "block font-display text-[clamp(1.75rem,3.4vw,2.55rem)] font-medium leading-[1.02] tracking-[-0.03em] transition-[color,transform] duration-500 ease-[var(--ease-calm)] ghov:translate-x-2",
                 open ? "text-ink" : "text-ink/55",
               )}
             >
@@ -181,16 +181,19 @@ export function Services() {
                   window.dispatchEvent(new CustomEvent(REQUEST_EVENT, { detail: "otro" }));
                   scrollToId("contacto", true);
                 }}
-                className="group flex items-center gap-4 rounded-[28px] bg-paper-3/60 p-5 transition-[background-color,transform] duration-500 ease-[var(--ease-calm)] hover:-translate-y-1 hover:bg-paper-3 sm:p-6"
+                className="group block rounded-[28px]"
               >
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-paper-2 shadow-rest transition-transform duration-500 ease-[var(--ease-calm)] group-hover:rotate-[-8deg]">
-                  <CarpyMark className="h-7 w-auto text-ink" cutout="var(--color-paper-2)" />
+                {/* El enlace queda quieto; la tarjeta de adentro es la que sube. */}
+                <span className="flex items-center gap-4 rounded-[28px] bg-paper-3/60 p-5 transition-[background-color,transform] duration-500 ease-[var(--ease-calm)] ghov:-translate-y-1 ghov:bg-paper-3 sm:p-6">
+                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-paper-2 shadow-rest transition-transform duration-500 ease-[var(--ease-calm)] ghov:rotate-[-8deg]">
+                    <CarpyMark className="h-7 w-auto text-ink" cutout="var(--color-paper-2)" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-[1.5rem] font-medium leading-tight tracking-[-0.02em] text-ink">{t.services.otherTitle}</span>
+                    <span className="mt-0.5 block text-[0.98rem] text-ink-3">{t.services.otherBody}</span>
+                  </span>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-ink transition-transform duration-300 ghov:translate-x-1" strokeWidth={2.4} aria-hidden />
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-display text-[1.5rem] font-medium leading-tight tracking-[-0.02em] text-ink">{t.services.otherTitle}</span>
-                  <span className="mt-0.5 block text-[0.98rem] text-ink-3">{t.services.otherBody}</span>
-                </span>
-                <ArrowRight className="h-5 w-5 shrink-0 text-ink transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2.4} aria-hidden />
               </a>
             </li>
           </motion.ul>

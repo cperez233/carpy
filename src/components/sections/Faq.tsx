@@ -33,7 +33,7 @@ function Item({ f, i, open, onToggle }: { f: FaqItem; i: number; open: boolean; 
           <span
             className={cn(
               "text-[1.15rem] font-semibold leading-[1.35] transition-colors duration-300 sm:text-[1.25rem]",
-              open ? "text-mandarina-ink" : "text-ink group-hover:text-ink-2",
+              open ? "text-mandarina-ink" : "text-ink ghov:text-ink-2",
             )}
           >
             {f.q}

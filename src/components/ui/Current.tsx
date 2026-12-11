@@ -87,7 +87,7 @@ export function Current({ className }: { className?: string }) {
 
       {/* Lo que flota. */}
       <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)]">
-        <div className="anim-marquee flex w-max items-center group-hover:[animation-play-state:paused]" style={{ "--dur": "42s" } as CSSProperties}>
+        <div className="anim-marquee flex w-max items-center ghov:[animation-play-state:paused]" style={{ "--dur": "42s" } as CSSProperties}>
           {[0, 1, 2].map((copy) => (
             <div key={copy} className="flex items-center">
               {words.map((w, i) => (

@@ -18,7 +18,7 @@ export function MandarinaToggle({ open, size = 44, className }: Props) {
       aria-hidden
       style={{ width: size, height: size }}
       className={cn(
-        "relative inline-grid shrink-0 place-items-center transition-transform duration-500 ease-[var(--ease-calm)] group-hover:-rotate-12 group-active:scale-90",
+        "relative inline-grid shrink-0 place-items-center transition-transform duration-500 ease-[var(--ease-calm)] ghov:-rotate-12 group-active:scale-90",
         className,
       )}
     >

@@ -1,14 +1,16 @@
 import { useRef } from "react";
+import { useLoopInView } from "../../lib/useLoopInView";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { CarpyMark, Logo } from "../brand/CarpyMark";
 import { site, whatsappHref } from "../../data/site";
 import { EmailLink } from "../ui/EmailLink";
 import { handleAnchorClick } from "../../lib/scroll";
 import { autor, firmaInvisible } from "../../lib/firma";
+import { cn } from "../../lib/cn";
 import { useI18n } from "../../i18n/context";
 import { dicts, localePath, locales, privacyPath } from "../../i18n/locales";
 
-const linkCls = "inline-flex min-h-10 items-center text-[1rem] text-paper/65 transition-colors hover:text-paper";
+const linkCls = "inline-flex min-h-11 items-center text-[1rem] text-paper/65 transition-colors hover:text-paper";
 
 export function Footer() {
   const { locale, t, switchLocale } = useI18n();
@@ -18,6 +20,8 @@ export function Footer() {
   // La palabra sube desde el borde al llegar al final.
   const y = useTransform(scrollYProgress, [0, 1], ["45%", "8%"]);
   const wa = whatsappHref(t.whatsapp.project);
+  // El capibara y su mandarina solo se mueven cuando el pie esta en pantalla.
+  const loops = useLoopInView<HTMLDivElement>("0px");
 
   return (
     <footer ref={ref} className="relative -mt-14 overflow-hidden bg-river pt-14 text-paper">
@@ -31,9 +35,9 @@ export function Footer() {
               {t.footer.blurb}
             </p>
             <div className="mt-4 flex flex-col">
-              <EmailLink location="footer" className="inline-flex min-h-10 items-center text-[1rem] font-semibold text-paper hover:text-mandarina" />
+              <EmailLink location="footer" className="inline-flex min-h-11 items-center text-[1rem] font-semibold text-paper hover:text-mandarina" />
               {wa && (
-                <a href={wa} target="_blank" rel="noopener" className="inline-flex min-h-10 items-center text-[1rem] font-semibold text-paper hover:text-mandarina">
+                <a href={wa} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-[1rem] font-semibold text-paper hover:text-mandarina">
                   WhatsApp
                 </a>
               )}
@@ -42,10 +46,9 @@ export function Footer() {
               <h2 className="text-[0.95rem] font-semibold text-paper">{t.footer.inPerson}</h2>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {t.footer.cities.map((c) => (
-                  <li key={c.city} className="inline-flex items-center gap-2 rounded-full border border-paper/15 px-3 py-1.5 text-[0.9rem] text-paper/75">
-                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-mandarina" />
+                  <li key={c.city} className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 px-3 py-1.5 text-[0.9rem] text-paper/75">
                     {c.city}
-                    <span className="text-paper/45">· {c.who}</span>
+                    <span className="text-paper/60">· {c.who}</span>
                   </li>
                 ))}
               </ul>
@@ -81,10 +84,10 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="mt-8 flex flex-wrap sm:mt-14 items-center justify-between gap-3 border-t border-paper/10 py-6 text-[0.9rem] text-paper/50">
+        <div className="mt-8 flex flex-wrap sm:mt-14 items-center justify-between gap-3 border-t border-paper/10 py-6 text-[0.9rem] text-paper/60">
           <p className="flex flex-wrap items-center gap-x-4">
             <span>© 2026 {site.name}.</span>
-            <a href={privacyPath(locale)} className="inline-flex min-h-10 items-center text-paper/60 transition-colors hover:text-paper">
+            <a href={privacyPath(locale)} className="inline-flex min-h-11 items-center text-paper/60 transition-colors hover:text-paper">
               {t.legal.privacyNav}
             </a>
             {/* El otro idioma, como enlace real para buscadores. */}
@@ -101,9 +104,8 @@ export function Footer() {
                     e.preventDefault();
                     switchLocale(l);
                   }}
-                  className="inline-flex min-h-10 items-center gap-2 text-paper/60 transition-colors hover:text-paper"
+                  className="inline-flex min-h-11 items-center text-paper/60 transition-colors hover:text-paper"
                 >
-                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-mandarina" />
                   {dicts[l].langName}
                 </a>
               ))}
@@ -114,7 +116,7 @@ export function Footer() {
               href={autor.url}
               target="_blank"
               rel="noopener"
-              className="inline-flex min-h-10 items-center text-paper/60 underline decoration-paper/20 underline-offset-4 transition-colors hover:text-paper hover:decoration-mandarina"
+              className="inline-flex min-h-11 items-center text-paper/60 underline decoration-paper/20 underline-offset-4 transition-colors hover:text-paper hover:decoration-mandarina"
             >
               {autor.nombre}
             </a>
@@ -123,7 +125,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div aria-hidden className="relative h-[clamp(7rem,23vw,19rem)] select-none">
+      <div ref={loops.ref} aria-hidden className={cn("relative h-[clamp(7rem,23vw,19rem)] select-none", !loops.play && "is-paused")}>
         <motion.div style={reduce ? undefined : { y }} className="absolute inset-x-0 bottom-0 flex justify-center">
           <span className="relative font-display text-[27vw] font-medium leading-[0.78] tracking-[-0.05em] text-paper/[0.08]">
             carpy

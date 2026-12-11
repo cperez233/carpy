@@ -5,13 +5,22 @@
  * agua honda, y un solo acento: la mandarina que el capibara lleva en la
  * cabeza. El pelo y el agua aparecen solo en las ilustraciones.
  */
+/* Hover de grupo solo con mouse o trackpad: en touch no se queda pegado. */
+@custom-variant ghov {
+  @media (hover: hover) and (pointer: fine) {
+    &:is(:where(.group):hover *) {
+      @slot;
+    }
+  }
+}
+
 @theme {
   --color-paper: #efe9dd;
   --color-paper-2: #f7f3eb;
   --color-paper-3: #e5ddcd;
   --color-ink: #1d2521;
   --color-ink-2: #3c4640;
-  --color-ink-3: #6a716b;
+  --color-ink-3: #5a615b;
   --color-river: #26322d;
   --color-river-2: #31403a;
   --color-water: #a9bdb1;
@@ -48,6 +57,17 @@ html {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   scroll-padding-top: 5.5rem;
+  scrollbar-gutter: stable;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 body {
@@ -314,5 +334,7 @@ body::before {
   animation: anim-nudge 14s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
+  .carpy-alive .carpy-ear,
+  .carpy-alive .carpy-fruit,
   .carpy-alive.carpy-roller .carpy-fruit { animation: none; }
 }

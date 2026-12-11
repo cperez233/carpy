@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { ContactForm } from "./ContactForm";
-import { SectionLabel } from "../../ui/SectionLabel";
 import { SplitWords } from "../../ui/SplitWords";
 import { whatsappHref } from "../../../data/site";
 import { EmailLink } from "../../ui/EmailLink";
@@ -20,8 +19,7 @@ export function Contact() {
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <SectionLabel>{t.contact.label}</SectionLabel>
-            <h2 id="contacto-title" className="mt-5 font-display text-[clamp(2.5rem,6vw,4.8rem)] font-medium leading-[0.98] tracking-[-0.035em] text-ink">
+            <h2 id="contacto-title" className="font-display text-[clamp(2.5rem,6vw,4.8rem)] font-medium leading-[0.98] tracking-[-0.035em] text-ink">
               <SplitWords text={t.contact.title} />
             </h2>
           </div>
@@ -30,7 +28,7 @@ export function Contact() {
               {t.contact.writeTo}{" "}
               <EmailLink
                 location="contacto"
-                className="font-semibold text-ink underline decoration-ink/20 decoration-2 underline-offset-4 transition-colors hover:decoration-mandarina"
+                className="relative font-semibold text-ink after:absolute after:inset-x-0 after:-inset-y-[10px] after:content-[''] underline decoration-ink/20 decoration-2 underline-offset-4 transition-colors hover:decoration-mandarina"
               />
             </p>
             {wa && (
@@ -41,7 +39,7 @@ export function Contact() {
                   target="_blank"
                   rel="noopener"
                   onClick={() => track("whatsapp_click", { location: "contacto" })}
-                  className="font-semibold text-ink underline decoration-ink/20 decoration-2 underline-offset-4 transition-colors hover:decoration-mandarina"
+                  className="relative font-semibold text-ink after:absolute after:inset-x-0 after:-inset-y-[10px] after:content-[''] underline decoration-ink/20 decoration-2 underline-offset-4 transition-colors hover:decoration-mandarina"
                 >
                   WhatsApp
                 </a>

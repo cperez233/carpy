@@ -129,10 +129,7 @@ export function Process() {
     >
       <Fireflies className="rounded-t-[40px] sm:rounded-t-[56px]" />
       <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-        <SectionLabel onDark>{t.process.forWhom}</SectionLabel>
-        <div className="mt-5 sm:mt-6">
-          <Statement />
-        </div>
+        <Statement />
 
         <div className="mt-16 grid grid-cols-1 gap-4 sm:mt-28 sm:gap-6 lg:mt-36 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">

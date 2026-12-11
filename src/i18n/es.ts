@@ -24,6 +24,7 @@ export const es: Dict = {
     mobileNav: "Menú móvil",
     backToTop: "Volver al inicio",
     language: "Idioma",
+    languageChanged: "Página en español",
     profileLink: (label, name) => `${label} de ${name} (abre en otra pestaña)`,
   },
   nav: {
@@ -51,7 +52,7 @@ export const es: Dict = {
     promise: "Tu software tampoco.",
     lead: "Resolvemos lo que tu empresa necesite en software, sin afán y de buena manera.",
     body:
-      "Sistemas a medida, páginas y tiendas, integraciones con lo que ya usas, tableros de datos, auditorías y soporte. Para que los problemas se resuelvan con calma y no un viernes en la noche.",
+      "Sistemas a medida, páginas y tiendas, integraciones con lo que ya usas, tableros de datos, auditorías y soporte. Para que no te toque apagar incendios un viernes en la noche.",
     ctaPrimary: "Cuéntanos tu proyecto",
     ctaSecondary: "Ver qué hacemos",
     caption: "Los problemas bajan por el río. Aquí salen resueltos.",
@@ -127,7 +128,7 @@ export const es: Dict = {
         name: "Datos y reportes",
         title: "Tus números, claros y al día",
         summary:
-          "Juntamos lo que está regado entre la caja, el Excel y la contabilidad en un tablero que se actualiza solo, para decidir con datos y no a ojo.",
+          "Juntamos lo que está regado entre la caja, el Excel y la contabilidad en un tablero que se actualiza solo, para decidir con los números a la vista.",
         includes: [
           "Tableros de ventas, inventario y cartera",
           "Reportes automáticos que llegan a tu correo cada semana",
@@ -237,7 +238,6 @@ export const es: Dict = {
     },
   },
   process: {
-    forWhom: "Para quién",
     statement: "Desde la tienda de barrio hasta la empresa con varias sedes, con el mismo trato y la misma calma.",
     label: "Cómo trabajamos",
     title: "Sin sorpresas en el camino.",
@@ -261,7 +261,7 @@ export const es: Dict = {
     label: "Equipo",
     title: "Hablas con quien escribe el código.",
     intro:
-      "carpy la formamos tres socios que desarrollan y auditan software. Sin intermediarios ni cuentas que pasan de mano en mano.",
+      "carpy la formamos tres socios que desarrollan y auditan software, y tu proyecto no pasa por intermediarios ni cambia de manos.",
     see: (name) => `Ver a ${name}`,
     stack: "Tecnologías",
     portfolio: "Portafolio",
@@ -296,7 +296,6 @@ export const es: Dict = {
     ],
   },
   contact: {
-    label: "Contacto",
     title: "Cuéntanos qué necesitas.",
     writeTo: "Escríbenos a",
     orBy: "o por",

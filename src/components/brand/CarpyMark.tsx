@@ -48,7 +48,7 @@ export function Logo({ className, cutout }: LogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <CarpyMark
-        className="h-7 w-auto [&_.carpy-fruit]:transition-transform [&_.carpy-fruit]:duration-500 [&_.carpy-fruit]:ease-[var(--ease-calm)] group-hover:[&_.carpy-fruit]:-translate-y-[3px] group-hover:[&_.carpy-fruit]:rotate-[18deg] [&_.carpy-fruit]:[transform-box:fill-box] [&_.carpy-fruit]:[transform-origin:center]"
+        className="h-7 w-auto [&_.carpy-fruit]:transition-transform [&_.carpy-fruit]:duration-500 [&_.carpy-fruit]:ease-[var(--ease-calm)] ghov:[&_.carpy-fruit]:-translate-y-[3px] ghov:[&_.carpy-fruit]:rotate-[18deg] [&_.carpy-fruit]:[transform-box:fill-box] [&_.carpy-fruit]:[transform-origin:center]"
         cutout={cutout}
       />
       <span className="font-display text-[1.55rem] font-semibold leading-none tracking-[-0.03em]">carpy</span>

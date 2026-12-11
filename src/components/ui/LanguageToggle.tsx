@@ -35,7 +35,7 @@ export function LanguageToggle({ onDark = false, className, id = "lang" }: { onD
               switchLocale(l);
             }}
             className={cn(
-              "relative grid h-9 min-w-10 place-items-center rounded-full px-2.5 text-[0.8rem] font-semibold tracking-[0.06em] transition-colors duration-300 active:scale-[0.94]",
+              "relative grid h-9 min-w-10 place-items-center rounded-full px-2.5 text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] font-semibold tracking-[0.06em] transition-colors duration-300 active:scale-[0.94]",
               on ? (onDark ? "text-ink" : "text-paper-2") : onDark ? "text-paper/70 hover:text-paper" : "text-ink-3 hover:text-ink",
             )}
           >

@@ -334,11 +334,14 @@ export function ContactForm() {
                   <button
                     type="button"
                     onClick={onWhatsapp}
-                    className="group relative isolate inline-flex min-h-12 items-center justify-center gap-2.5 overflow-hidden rounded-full bg-ink px-6 text-[1rem] font-semibold text-paper-2 shadow-raised transition-[transform,color] duration-300 hover:-translate-y-0.5 hover:text-ink active:translate-y-0 active:scale-[0.97]"
+                    className="group inline-flex rounded-full"
                   >
-                    <span aria-hidden className="absolute inset-0 -z-10 translate-y-full bg-mandarina transition-transform duration-500 ease-[var(--ease-calm)] group-hover:translate-y-0" />
-                    {t.sendWhatsapp}
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2.4} aria-hidden />
+                    {/* El boton queda quieto; sube la pastilla de adentro. */}
+                    <span className="relative isolate inline-flex min-h-12 w-full items-center justify-center gap-2.5 overflow-hidden rounded-full bg-ink px-6 text-[1rem] font-semibold text-paper-2 shadow-raised transition-[transform,color] duration-300 ghov:-translate-y-0.5 ghov:text-ink group-active:translate-y-0 group-active:scale-[0.97]">
+                      <span aria-hidden className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-mandarina transition-transform duration-500 ease-[var(--ease-calm)] ghov:scale-y-100" />
+                      {t.sendWhatsapp}
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 ghov:translate-x-1" strokeWidth={2.4} aria-hidden />
+                    </span>
                   </button>
                 )}
                 <button
@@ -388,7 +391,7 @@ export function ContactForm() {
             className="ml-auto mt-5 max-w-[92%] rounded-[20px] rounded-br-md bg-[#d8e5d6] px-4 py-3 text-[0.97rem] leading-[1.5] text-ink shadow-rest"
           >
             <p className="whitespace-pre-line break-words">{body}</p>
-            <p className="mt-1.5 text-right text-[0.75rem] text-ink-3">{t.now}</p>
+            <p className="mt-1.5 text-right text-[0.8125rem] text-ink-3">{t.now}</p>
           </motion.div>
         </div>
       </div>

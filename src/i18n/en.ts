@@ -21,6 +21,7 @@ export const en: Dict = {
     mobileNav: "Mobile menu",
     backToTop: "Back to top",
     language: "Language",
+    languageChanged: "Page in English",
     profileLink: (label, name) => `${name}'s ${label} (opens in a new tab)`,
   },
   nav: {
@@ -48,7 +49,7 @@ export const en: Dict = {
     promise: "Your software will too.",
     lead: "We solve whatever your business needs in software, calmly and done right.",
     body:
-      "Custom systems, websites and online stores, integrations with the tools you already use, data dashboards, audits and support. So problems get solved calmly, not on a Friday night.",
+      "Custom systems, websites and online stores, integrations with the tools you already use, data dashboards, audits and support. So you're not putting out fires on a Friday night.",
     ctaPrimary: "Tell us about your project",
     ctaSecondary: "See what we do",
     caption: "Problems float down the river. Here they come out solved.",
@@ -124,7 +125,7 @@ export const en: Dict = {
         name: "Data and reports",
         title: "Your numbers, clear and up to date",
         summary:
-          "We bring together what's scattered across the till, Excel and accounting into a dashboard that updates itself, so you decide with data, not by guesswork.",
+          "We bring together what's scattered across the till, Excel and accounting into a dashboard that updates itself, so you decide with the numbers in front of you.",
         includes: [
           "Sales, inventory and receivables dashboards",
           "Automatic reports in your inbox every week",
@@ -234,7 +235,6 @@ export const en: Dict = {
     },
   },
   process: {
-    forWhom: "Who it's for",
     statement: "From the corner shop to the company with several branches, we bring the same care and the same calm.",
     label: "How we work",
     title: "No surprises along the way.",
@@ -257,7 +257,7 @@ export const en: Dict = {
   team: {
     label: "Team",
     title: "You talk to the people who write the code.",
-    intro: "carpy is three partners who build and audit software. No middlemen, no accounts passed from hand to hand.",
+    intro: "carpy is three partners who build and audit software, and your project doesn't go through middlemen or change hands.",
     see: (name) => `See ${name}`,
     stack: "Technologies",
     portfolio: "Portfolio",
@@ -292,7 +292,6 @@ export const en: Dict = {
     ],
   },
   contact: {
-    label: "Contact",
     title: "Tell us what you need.",
     writeTo: "Email us at",
     orBy: "or on",

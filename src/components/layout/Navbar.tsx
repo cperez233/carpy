@@ -84,7 +84,7 @@ export function Navbar() {
     <>
       <a
         href="#contenido"
-        className="fixed left-4 top-3 z-[70] -translate-y-20 rounded-full bg-ink px-4 py-2 font-semibold text-paper focus:translate-y-0"
+        className="fixed left-4 top-3 z-[70] inline-flex min-h-11 -translate-y-20 items-center rounded-full bg-ink px-4 font-semibold text-paper focus:translate-y-0"
       >
         {t.a11y.skip}
       </a>
@@ -122,14 +122,14 @@ export function Navbar() {
                     onClick={(e) => handleAnchorClick(e, item.id)}
                     aria-current={active === item.id ? "location" : undefined}
                     className={cn(
-                      "group relative block px-3.5 py-2 text-[0.98rem] font-semibold transition-colors duration-200",
+                      "group relative block px-3.5 py-2.5 text-[0.98rem] font-semibold transition-colors duration-200",
                       active === item.id ? "text-ink" : "text-ink-3 hover:text-ink",
                     )}
                   >
                     {item.label}
                     <span
                       aria-hidden
-                      className="absolute inset-x-3.5 bottom-1.5 h-[1.5px] origin-right scale-x-0 bg-ink/30 transition-transform duration-500 ease-[var(--ease-calm)] group-hover:origin-left group-hover:scale-x-100"
+                      className="absolute inset-x-3.5 bottom-1.5 h-[1.5px] origin-right scale-x-0 bg-ink/30 transition-transform duration-500 ease-[var(--ease-calm)] ghov:origin-left ghov:scale-x-100"
                     />
                     {active === item.id && (
                       <motion.span
@@ -161,7 +161,7 @@ export function Navbar() {
                 active === "contacto" ? "bg-mandarina text-ink" : "bg-ink text-paper-2 hover:text-ink",
               )}
             >
-              <span aria-hidden className="absolute inset-0 -z-10 translate-y-full bg-mandarina transition-transform duration-500 ease-[var(--ease-calm)] group-hover:translate-y-0" />
+              <span aria-hidden className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-mandarina transition-transform duration-500 ease-[var(--ease-calm)] ghov:scale-y-100" />
               {t.nav.cta}
             </a>
             </Magnetic>
